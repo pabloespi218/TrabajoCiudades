@@ -1,0 +1,45 @@
+El proyecto cumple todos los requisitos del enunciado de forma natural, no forzada:
+
+RQ1 ✅ Ciudad real (Madrid) con datos abiertos (BiciMAD + AEMET)
+RQ2 ✅ Dos áreas: movilidad (BiciMAD) + eficiencia energética (carga de bicicletas)
+RQ3 ✅ Dashboard con predicción de demanda por estación
+RQ4 ✅ Doble opción: series temporales (demanda a lo largo del tiempo) y red de grafos (estaciones como nodos, viajes como aristas)
+RQ5 ✅ Mapa de Madrid con estaciones y demanda prevista
+
+
+Propuesta de hilo conductor claro:
+
+"¿Cuánta energía necesita cada estación de BiciMAD en función del clima y la hora, y cómo podemos optimizar la recarga para minimizar el consumo?"
+
+Esto da coherencia a todo el trabajo y tiene una aplicación práctica real.
+
+Cómo aterrizarlo en fases concretas:
+Fase 1 — Análisis exploratorio
+
+Cargar datos de BiciMAD (viajes por estación, horas pico, días semana vs. fin de semana)
+Cruzar con datos AEMET (temperatura, lluvia, viento) para el mismo período
+Identificar correlaciones: ¿llueve → menos viajes? ¿calor extremo → menos uso?
+
+Fase 2 — Análisis de red (RQ4)
+
+Modelar las estaciones como grafo: nodos = estaciones, aristas = viajes realizados entre pares
+Identificar estaciones "hub" (alta centralidad) vs. periféricas
+Esto ayuda a priorizar cuáles necesitan más carga disponible
+
+Fase 3 — Modelo predictivo
+
+Serie temporal por estación: predecir demanda de salidas/llegadas para las próximas horas
+Variables: hora del día, día de la semana, temperatura, lluvia
+Modelo sencillo pero justificado: puede ser una regresión, Random Forest, o incluso Prophet para series temporales
+
+Fase 4 — Estimación energética y optimización
+
+Convertir la demanda prevista en necesidad de carga (bicicletas a cargar × consumo por carga)
+Si conseguís datos de precio de la electricidad en Madrid (Red Eléctrica de España / ESIOS tiene API pública), podéis recomendar cuándo cargar según el precio → esto es el "smart charging"
+Resultado: cuánto se ahorraría cargando en horas valle vs. cargando siempre
+
+Fase 5 — Dashboard
+
+Mapa interactivo de Madrid con estaciones coloreadas por demanda prevista
+Gráficas de series temporales por estación
+Panel de "recomendación energética" del día
